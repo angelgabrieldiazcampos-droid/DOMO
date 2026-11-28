@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DICCIONARIO TÉCNICO // 3013. DOMO — Salesianos Santísima Trinidad</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-canvas: #eef1f5;
+            --bg-grid: #dfe5ed;
+            --bg-surface: #ffffff;
+            --bg-surface-alt: #f8fafc;
+            --bg-steel: #e2e8f0;
+            --bg-dark: #18202c;
+            --border-tech: #cbd5e1;
+            --border-strong: #94a3b8;
+            --ink-main: #0f172a;
+            --ink-sec: #334155;
+            --ink-muted: #64748b;
+
+            --red-main: #dc2626;
+            --red-dark: #991b1b;
+            --red-soft: #fef2f2;
+
+            --blue-main: #0284c7;
+            --blue-soft: #e0f2fe;
+
+            --amber-main: #d97706;
+            --amber-soft: #fef3c7;
+
+            --green-main: #059669;
+            --green-soft: #d1fae5;
+
+            --purple-main: #7c3aed;
+            --purple-soft: #ede9fe;
+
+            --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            --font-mono: 'Consolas', 'Courier New', monospace;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-canvas);
+            background-image:
+                linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: var(--ink-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        .font-mono-tech {
+            font-family: var(--font-mono);
+        }
+
+        /* ========================================================================
+           CABECERA TÉCNICA SUPERIOR (ESTILO KANBAN TALLER 3013)
+           ======================================================================== */
+        .topbar {
+            background: var(--bg-surface);
+            border-bottom: 4px solid var(--red-main);
+            padding: 0.55rem 1.15rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 40;
+        }
+
+        .logo-badge {
+            background: var(--red-main);
+            color: #fff;
+            font-family: var(--font-mono);
+            font-weight: 900;
+            padding: 0.38rem 0.6rem;
+            border-radius: 6px;
+            text-align: center;
+            line-height: 1.05;
+            font-size: 0.92rem;
+            box-shadow: 0 2px 5px rgba(220, 38, 38, 0.25);
+        }
+
+        .hud-cluster {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border: 2px solid #334155;
+            padding: 0.42rem 0.9rem;
+            border-radius: 10px;
+            color: #f8fafc;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+        }
+
+        .role-hud {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            background: var(--bg-dark);
+            padding: 0.3rem;
+            border-radius: 8px;
+            border: 1px solid #334155;
+        }
+
+        /* Botones técnicos unificados */
+        .btn-tech {
+            padding: 0.45rem 0.8rem;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 0.78rem;
+            border: 1.5px solid var(--border-strong);
+            background: var(--bg-surface);
+            color: var(--ink-main);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.38rem;
+            transition: all 0.14s ease;
+        }
+        .btn-tech:hover { border-color: var(--red-main); color: var(--red-main); }
+        .btn-tech-red { background: var(--red-main); color: #fff; border-color: var(--red-dark); }
+        .btn-tech-red:hover { background: var(--red-dark); color: #fff; }
+        .btn-tech-green { background: var(--green-main); color: #fff; border-color: #047857; }
+        .btn-tech-green:hover { background: #047857; color: #fff; }
+        .btn-tech-dark { background: var(--bg-dark); color: #fff; border-color: #0f172a; }
+        .btn-tech-dark:hover { background: #334155; color: #fff; }
+        .btn-tech-blue { background: var(--blue-main); color: #fff; border-color: #0369a1; }
+        .btn-tech-blue:hover { background: #0369a1; color: #fff; }
+        .btn-tech-amber { background: var(--amber-main); color: #fff; border-color: #b45309; }
+        .btn-tech-amber:hover { background: #b45309; color: #fff; }
+
+        /* ========================================================================
+           BALIZA SUPERIOR DE NAVEGACIÓN (ESTILO 4 FASES)
+           ======================================================================== */
+        .beacon-strip {
+            max-width: 1520px;
+            width: calc(100% - 1.6rem);
+            margin: 0.7rem auto 0;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.6rem;
+        }
+        @media (max-width: 900px) {
+            .beacon-strip { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 520px) {
+            .beacon-strip { grid-template-columns: 1fr; }
+        }
+
+        .beacon-card {
+            background: var(--bg-surface);
+            border: 2px solid var(--border-tech);
+            border-radius: 10px;
+            padding: 0.5rem 0.78rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: 0.15s;
+            opacity: 0.72;
+            text-align: left;
+        }
+        .beacon-card:hover { opacity: 0.98; border-color: var(--border-strong); }
+        .beacon-card.active-beacon {
+            opacity: 1;
+            border-width: 3px;
+            border-color: var(--red-main);
+            box-shadow: 0 4px 14px rgba(220, 38, 38, 0.16);
+            transform: translateY(-1px);
+        }
+        .beacon-circle {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2.5px solid var(--border-strong);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 0.78rem;
+            color: var(--ink-muted);
+        }
+        .beacon-card.active-beacon .beacon-circle {
+            border-color: var(--red-main);
+            background: var(--red-main);
+            color: #fff;
+        }
+
+        /* ========================================================================
+           PANELES Y TARJETAS TÉCNICAS DE TALLER
+           ======================================================================== */
+        .panel-box {
+            background: var(--bg-surface);
+            border: 1.5px solid var(--border-strong);
+            border-radius: 10px;
+            padding: 0.95rem 1.1rem;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+        }
+
+        .panel-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border-tech);
+            padding-bottom: 0.55rem;
+            margin-bottom: 0.8rem;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .dict-card {
+            background: var(--bg-surface);
+            border: 1.5px solid var(--border-strong);
+            border-left: 5px solid var(--blue-main);
+            border-radius: 9px;
+            box-shadow: 0 2px 5px rgba(15, 23, 42, 0.05);
+            transition: all 0.14s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+        .dict-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(15, 23, 42, 0.1);
+            border-color: var(--red-main);
+        }
+
+        .tf-input, .tf-select {
+            padding: 0.46rem 0.68rem;
+            border: 1.5px solid var(--border-strong);
+            border-radius: 6px;
+            font-size: 0.84rem;
+            font-family: inherit;
+            background: #ffffff;
+            color: var(--ink-main);
+        }
+        .tf-input:focus, .tf-select:focus {
+            outline: 2px solid var(--blue-main);
+            border-color: var(--blue-main);
+            background: #f0f9ff;
+        }
+
+        /* Modal estilo taller */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.74);
+            backdrop-filter: blur(3px);
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 0.85rem;
+        }
+        .modal-backdrop.open { display: flex; }
+
+        .modal-card {
+            background: #fff;
+            border: 1.5px solid var(--border-strong);
+            border-top: 5px solid var(--red-main);
+            border-radius: 10px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 92vh;
+            overflow-y: auto;
+            padding: 1.15rem;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+        }
+
+        /* Pie de página guía técnica */
+        .contextual-guide-bar {
+            max-width: 1520px;
+            width: calc(100% - 1.6rem);
+            margin: 0 auto 1.25rem;
+            background: #1e293b;
+            color: #f8fafc;
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            padding: 0.55rem 1rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            border: 1px solid #334155;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+        }
+        .guide-kbd {
+            display: inline-block;
+            background: #334155;
+            color: #38bdf8;
+            border: 1px solid #475569;
+            border-radius: 4px;
+            padding: 0.05rem 0.38rem;
+            font-weight: 900;
+            margin: 0 2px;
+        }
+
+        /* Estilos específicos para la impresión / exportación a PDF */
+        @media print {
+            body {
+                background: #ffffff !important;
+                background-image: none !important;
+            }
+            body * {
+                visibility: hidden;
+            }
+            #print-area, #print-area * {
+                visibility: visible;
+            }
+            #print-area {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white;
+                padding: 12px;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .flashcard-print {
+                break-inside: avoid;
+                border: 2px dashed #64748b !important;
+                margin-bottom: 14px;
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.22s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- ========================================================================
+         CABECERA TÉCNICA SUPERIOR (ESTILO ORGANIZACIÓN TALLER // 3013. DOMO)
+         ======================================================================== -->
+    <header class="topbar no-print">
+        <div class="flex items-center gap-3">
+            <div class="logo-badge">TF<br><span style="font-size:0.65rem;">3013</span></div>
+            <div>
+                <div class="font-black text-base sm:text-lg tracking-wide text-slate-900 leading-tight">DICCIONARIO TÉCNICO &amp; MEMORIAS</div>
+                <div class="text-xs text-slate-500 font-medium">3013. DOMO · 1.º CFGB Electricidad y Electrónica · Salesianos Santísima Trinidad (Sevilla)</div>
+            </div>
+        </div>
+
+        <!-- HUD Central de Estado del Glosario -->
+        <div class="hud-cluster hidden lg:flex">
+            <div class="text-center pr-3 border-r border-slate-600">
+                <div class="font-mono-tech text-[10px] font-extrabold text-slate-400 tracking-wider">BASE TÉCNICA REBT</div>
+                <div id="hud-terms-count" class="font-mono-tech text-xl font-black text-sky-400 leading-none mt-0.5">16 TÉRMINOS</div>
+            </div>
+            <div class="text-center">
+                <div class="font-mono-tech text-[10px] font-extrabold text-slate-400 tracking-wider">AUDITORÍAS MEMORIA</div>
+                <div id="hud-scans-count" class="font-mono-tech text-xl font-black text-emerald-400 leading-none mt-0.5">24 REG.</div>
+            </div>
+        </div>
+
+        <!-- Selector de Rol (Alumnado / Docente) -->
+        <div class="flex items-center gap-2">
+            <div class="role-hud">
+                <button id="btn-role-student" onclick="setRole('student')" class="px-3 py-1.5 rounded-md text-xs font-extrabold font-mono-tech transition-all bg-red-600 text-white shadow">
+                    👷‍♂️ MODO ALUMNADO
+                </button>
+                <button id="btn-role-teacher" onclick="setRole('teacher')" class="px-3 py-1.5 rounded-md text-xs font-extrabold font-mono-tech text-slate-300 hover:text-white transition-all">
+                    🛡️ MODO DOCENTE
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================================================
+         BALIZA SUPERIOR DE NAVEGACIÓN (4 MÓDULOS DE TRABAJO)
+         ======================================================================== -->
+    <nav class="beacon-strip no-print" aria-label="Navegación Principal de Módulos">
+        <button onclick="switchTab('dictionary')" id="tab-dictionary" class="beacon-card active-beacon">
+            <div>
+                <div class="font-mono-tech text-[11px] font-extrabold text-sky-700">MÓDULO 1 · GLOSARIO</div>
+                <div class="font-extrabold text-sm text-slate-900">📖 Diccionario Técnico</div>
+                <div class="text-[11px] text-slate-500">Terminología REBT y esquemas</div>
+            </div>
+            <div class="beacon-circle">●</div>
+        </button>
+
+        <button onclick="switchTab('scanner')" id="tab-scanner" class="beacon-card">
+            <div>
+                <div class="font-mono-tech text-[11px] font-extrabold text-amber-700">MÓDULO 2 · AUDITORÍA</div>
+                <div class="font-extrabold text-sm text-slate-900">🔬 Revisor de Memorias</div>
+                <div class="text-[11px] text-slate-500">Escáner de rigor técnico</div>
+            </div>
+            <div class="beacon-circle">●</div>
+        </button>
+
+        <button onclick="switchTab('flashcards')" id="tab-flashcards" class="beacon-card">
+            <div>
+                <div class="font-mono-tech text-[11px] font-extrabold text-emerald-700">MÓDULO 3 · ESTUDIO A4</div>
+                <div class="font-extrabold text-sm text-slate-900">🗂️ Flashcards y PDF</div>
+                <div class="text-[11px] text-slate-500">Tarjetas recortables + notas</div>
+            </div>
+            <div class="beacon-circle">●</div>
+        </button>
+
+        <button onclick="switchTab('analytics')" id="tab-analytics" class="beacon-card hidden">
+            <div>
+                <div class="font-mono-tech text-[11px] font-extrabold text-red-700">MÓDULO 4 · PROFESORADO</div>
+                <div class="font-extrabold text-sm text-slate-900">📊 Panel Docente (Errores)</div>
+                <div class="text-[11px] text-slate-500">Fallos frecuentes y repasos</div>
+            </div>
+            <div class="beacon-circle">●</div>
+        </button>
+    </nav>
+
+    <!-- ========================================================================
+         CONTENEDOR PRINCIPAL DE TRABAJO
+         ======================================================================== -->
+    <main class="flex-grow max-w-[1520px] w-full mx-auto px-3 sm:px-4 py-4">
+
+        <!-- Notificación Toast (Sustituto de alert) -->
+        <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+        <!-- ========================================== -->
+        <!-- SECCIÓN 1: DICCIONARIO TÉCNICO ACUMULATIVO -->
+        <!-- ========================================== -->
+        <section id="view-dictionary" class="fade-in space-y-4">
+            <div class="panel-box">
+                <div class="panel-head">
+                    <div>
+                        <strong class="text-base text-slate-900">📖 GLOSARIO TÉCNICO ACUMULATIVO DE TALLER (MÓDULO 3013)</strong>
+                        <div class="text-xs text-slate-500">Consulta la terminología oficial para redactar tus memorias o incorpora nuevos materiales/conceptos.</div>
+                    </div>
+                    <button onclick="openAddTermModal()" class="btn-tech btn-tech-red">
+                        <i class="fa-solid fa-plus"></i> Añadir Término / Material
+                    </button>
+                </div>
+
+                <!-- Filtros y Buscador Técnico -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <div class="md:col-span-2 relative">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-slate-400 text-xs"></i>
+                        <input type="text" id="search-input" oninput="renderDictionary()" placeholder="Buscar término técnico o palabra coloquial (ej. PIA, Pelacables, Telerruptor, Plomos...)" class="tf-input w-full pl-9">
+                    </div>
+                    <div>
+                        <select id="category-filter" onchange="renderDictionary()" class="tf-select w-full font-semibold">
+                            <option value="all">📂 Todas las categorías técnicas</option>
+                            <option value="Protecciones">🛡️ Aparamenta y Protecciones</option>
+                            <option value="Mando">🔘 Mando y Maniobra</option>
+                            <option value="Domotica">⚙️ Automatismos y Domótica</option>
+                            <option value="Conductores">〰️ Conductores y Canalizaciones</option>
+                            <option value="Herramientas">🧰 Herramientas de Taller</option>
+                            <option value="Senalizacion">🔔 Señalización y Acústica</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cuadrícula de Tarjetas del Diccionario -->
+            <div id="dictionary-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                <!-- Se rellena dinámicamente con JS -->
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SECCIÓN 2: ESCÁNER Y REVISOR DE MEMORIAS   -->
+        <!-- ========================================== -->
+        <section id="view-scanner" class="hidden fade-in space-y-4">
+            <div class="panel-box">
+                <div class="panel-head">
+                    <div>
+                        <strong class="text-base text-slate-900">🔬 ESCÁNER Y AUDITORÍA DE MEMORIAS TÉCNICAS</strong>
+                        <div class="text-xs text-slate-500">Verifica el vocabulario REBT de tu memoria antes de entregarla en el terminal del taller.</div>
+                    </div>
+                    <button onclick="loadSampleMemoria()" class="btn-tech btn-tech-dark">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Cargar ejemplo de memoria
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <!-- Área de texto del alumno -->
+                    <div class="space-y-3">
+                        <label class="block text-xs font-extrabold uppercase font-mono-tech text-slate-700">📝 Redacción de la Memoria (Práctica en Panel):</label>
+                        <textarea id="memoria-input" rows="11" class="tf-input w-full leading-relaxed bg-slate-50" placeholder="Escribe aquí los pasos realizados en el panel del taller... Ej: Primero cortamos los cables con los alicates y los conectamos al automático general..."></textarea>
+                        
+                        <div class="flex flex-wrap gap-2">
+                            <button id="btn-scan-memoria" onclick="analyzeMemoria()" class="btn-tech btn-tech-red flex-1 py-2.5 text-sm">
+                                <i class="fa-solid fa-microscope"></i> Escanear y Revisar Memoria
+                            </button>
+                            <button onclick="document.getElementById('memoria-input').value=''" class="btn-tech py-2.5 px-4">
+                                🧹 Limpiar
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Resultados del Análisis -->
+                    <div class="bg-slate-50 border-2 border-slate-300 rounded-lg p-4 flex flex-col justify-between">
+                        <div id="scanner-placeholder" class="text-center my-auto py-10 text-slate-400">
+                            <i class="fa-solid fa-clipboard-check text-4xl mb-3 text-slate-300"></i>
+                            <p class="text-sm font-bold text-slate-600">ESPERANDO REDACCIÓN PARA AUDITORÍA</p>
+                            <p class="text-xs mt-1">Se evaluará precisión técnica, normativa REBT básica y uso de términos oficiales.</p>
+                        </div>
+
+                        <div id="scanner-results" class="hidden space-y-4">
+                            <!-- Puntuación Técnica -->
+                            <div class="flex items-center justify-between bg-white p-3 rounded-lg border-2 border-slate-800 shadow-sm">
+                                <span class="text-xs font-extrabold uppercase font-mono-tech text-slate-800">Rigor Técnico Detectado:</span>
+                                <span id="scan-score" class="font-mono-tech px-3 py-1 rounded text-sm font-black bg-emerald-100 text-emerald-800 border border-emerald-400">85%</span>
+                            </div>
+
+                            <!-- Términos Técnicos Bien Empleados -->
+                            <div>
+                                <h4 class="text-xs font-extrabold uppercase font-mono-tech text-emerald-700 mb-1.5">
+                                    ✔ Términos Técnicos Correctos
+                                </h4>
+                                <div id="scan-good-terms" class="flex flex-wrap gap-1.5"></div>
+                            </div>
+
+                            <!-- Errores / Términos Coloquiales Detectados -->
+                            <div>
+                                <h4 class="text-xs font-extrabold uppercase font-mono-tech text-red-700 mb-1.5">
+                                    ✖ Correcciones Sugeridas (Registro en Base Docente)
+                                </h4>
+                                <div id="scan-bad-terms" class="space-y-2 text-sm"></div>
+                            </div>
+
+                            <!-- Sugerencia de Redacción Mejorada -->
+                            <div class="bg-sky-50 border-2 border-sky-600 p-3 rounded-lg">
+                                <h4 class="text-xs font-extrabold font-mono-tech text-sky-900 mb-1">
+                                    📐 PROPUESTA DE REDACCIÓN TÉCNICA REBT:
+                                </h4>
+                                <p id="scan-improved-text" class="text-xs text-slate-800 leading-relaxed italic"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SECCIÓN 3: FLASHCARDS Y EXPORTACIÓN PDF    -->
+        <!-- ========================================== -->
+        <section id="view-flashcards" class="hidden fade-in space-y-4">
+            <div class="panel-box no-print">
+                <div class="panel-head mb-0 pb-0 border-none">
+                    <div>
+                        <strong class="text-base text-slate-900">🗂️ TARJETAS DE ESTUDIO (FLASHCARDS) Y EXPORTACIÓN A4</strong>
+                        <div class="text-xs text-slate-500">Repasa los conceptos con tus anotaciones de taller y genera un PDF listo para imprimir y recortar.</div>
+                    </div>
+                    <button onclick="exportToPDF()" class="btn-tech btn-tech-red py-2 px-4">
+                        <i class="fa-solid fa-file-pdf"></i> Exportar a PDF / Imprimir
+                    </button>
+                </div>
+            </div>
+
+            <!-- Área Imprimible (PDF) -->
+            <div id="print-area" class="space-y-4">
+                <!-- Cabecera visible solo al imprimir -->
+                <div class="hidden print:flex items-center justify-between border-b-4 border-red-600 pb-3 mb-4">
+                    <div>
+                        <h1 class="text-xl font-black uppercase">TF 3013 · Diccionario Técnico y Flashcards de Estudio</h1>
+                        <p class="text-xs text-slate-600 font-bold">Salesianos Santísima Trinidad (Sevilla) · 1.º CFGB Electricidad y Electrónica</p>
+                    </div>
+                    <div class="font-mono-tech text-xs font-bold border border-slate-400 px-3 py-1 rounded">OPERARIO: ______________</div>
+                </div>
+
+                <!-- Grid de Flashcards -->
+                <div id="flashcards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Se genera dinámicamente -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SECCIÓN 4: PANEL DOCENTE (ERRORES COMUNES) -->
+        <!-- ========================================== -->
+        <section id="view-analytics" class="hidden fade-in space-y-4">
+            <div class="bg-slate-900 text-white p-5 rounded-xl border-b-4 border-red-600 shadow-md flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <span class="bg-red-600 text-white font-mono-tech text-[11px] font-black px-2.5 py-0.5 rounded uppercase">🛡️ ZONA PROFESORADO · 3013</span>
+                    <h2 class="text-xl font-black mt-1 tracking-tight">ANALÍTICA DE ERRORES FRECUENTES EN MEMORIAS DE TALLER</h2>
+                    <p class="text-xs text-slate-300">Base de datos acumulada de las revisiones del alumnado para preparar píldoras C.S.I. y sesiones de repaso.</p>
+                </div>
+                <button onclick="generateLessonPlan()" class="btn-tech btn-tech-green py-2 px-4">
+                    <i class="fa-solid fa-chalkboard"></i> Generar Actividad de Repaso
+                </button>
+            </div>
+
+            <!-- KPIs Rápidos -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="panel-box border-l-4 border-l-slate-800">
+                    <p class="font-mono-tech text-xs font-extrabold text-slate-500 uppercase">Memorias Escaneadas</p>
+                    <p id="stat-scans" class="font-mono-tech text-3xl font-black text-slate-900 mt-1">24</p>
+                    <p class="text-xs text-emerald-700 font-bold mt-1"><i class="fa-solid fa-arrow-trend-up"></i> Grupo 1.º CFGB Electricidad</p>
+                </div>
+                <div class="panel-box border-l-4 border-l-sky-600">
+                    <p class="font-mono-tech text-xs font-extrabold text-slate-500 uppercase">Términos en Diccionario</p>
+                    <p id="stat-terms" class="font-mono-tech text-3xl font-black text-sky-700 mt-1">16</p>
+                    <p class="text-xs text-slate-500 font-semibold mt-1">Acumulativo (Módulo 3013 + Alumnos)</p>
+                </div>
+                <div class="panel-box border-l-4 border-l-red-600">
+                    <p class="font-mono-tech text-xs font-extrabold text-slate-500 uppercase">Concepto Más Problemático</p>
+                    <p id="stat-top-error" class="font-mono-tech text-xl font-black text-red-600 mt-2 truncate">Plomos / Automático</p>
+                    <p class="text-xs text-slate-500 font-semibold mt-1">Confusión en aparamenta REBT</p>
+                </div>
+            </div>
+
+            <!-- Tabla de Errores Frecuentes y Plan de Repaso -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                <div class="lg:col-span-2 panel-box">
+                    <div class="panel-head">
+                        <strong class="text-sm font-black uppercase text-slate-900">📋 Registro de Fallos Terminológicos Detectados</strong>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-800 text-white font-mono-tech text-xs uppercase">
+                                    <th class="py-2.5 px-3 rounded-tl-md">Término Erróneo / Coloquial</th>
+                                    <th class="py-2.5 px-3">Término Técnico Correcto</th>
+                                    <th class="py-2.5 px-3 text-center">Frecuencia</th>
+                                    <th class="py-2.5 px-3 rounded-tr-md">Motivo del Error</th>
+                                </tr>
+                            </thead>
+                            <tbody id="errors-table-body" class="text-xs divide-y divide-slate-200">
+                                <!-- Se rellena dinámicamente -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Propuesta de Repaso Generada -->
+                <div class="panel-box bg-amber-50 border-amber-400 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-sm font-black uppercase text-amber-900 mb-1 flex items-center gap-1.5">
+                            <i class="fa-solid fa-lightbulb text-amber-600"></i> Píldora de Repaso para Pizarra
+                        </h3>
+                        <p class="text-xs text-amber-800 mb-3">Basado en los fallos más repetidos por los operarios en sus memorias:</p>
+                        <div id="lesson-plan-content" class="text-xs text-slate-800 space-y-3 bg-white p-3.5 rounded-lg border border-amber-300">
+                            <p class="font-extrabold text-sky-900">1. Dinámica en el Panel (15 min):</p>
+                            <p class="leading-relaxed">Identificar físicamente en el cuadro general de mando y protección (CGMP) la diferencia entre el <strong>Interruptor Diferencial (ID)</strong> (botón de test, protege personas) y los <strong>PIAs</strong> (protegen cables contra sobrecargas).</p>
+                            <p class="font-extrabold text-sky-900">2. Prohibición de "palabras baúl":</p>
+                            <p class="leading-relaxed">Sustituir <em>"cable de tierra"</em> por <strong>conductor de protección (CP)</strong> verde-amarillo y <em>"tijeras"</em> por <strong>tenaza pelacables aislada VDE</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================================================
+         PIE DE PÁGINA INFERIOR: GUÍA DE NAVEGACIÓN TÉCNICA
+         ======================================================================== -->
+    <footer class="contextual-guide-bar no-print">
+        <div>
+            <span class="text-sky-400 font-extrabold">🧭 GUÍA RÁPIDA DE TALLER (3013. DOMO):</span>
+            <span>Consulta <span class="guide-kbd">Glosario</span> antes de redactar</span>
+            <span>· Audita tu texto en <span class="guide-kbd">Revisor</span></span>
+            <span>· Añade tus trucos y pulsa <span class="guide-kbd">Exportar PDF</span></span>
+        </div>
+        <div class="text-slate-400 font-bold">Prof: Ángel G. Díaz Campos (AG⚡DC)</div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- MODAL PARA AÑADIR TÉRMINO AL DICCIONARIO   -->
+    <!-- ========================================== -->
+    <div id="add-term-modal" class="modal-backdrop">
+        <div class="modal-card space-y-4 fade-in">
+            <div class="flex justify-between items-center border-b-2 border-slate-200 pb-2.5">
+                <h3 class="text-base font-black uppercase text-slate-900">➕ Añadir Concepto al Diccionario Técnico</h3>
+                <button onclick="closeAddTermModal()" class="text-slate-500 hover:text-red-600 font-bold">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <form id="add-term-form" onsubmit="handleAddTerm(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-extrabold uppercase font-mono-tech text-slate-700 mb-1">Término Técnico Oficial *</label>
+                    <input type="text" id="new-term-name" required placeholder="Ej. Interruptor Crepuscular" class="tf-input w-full">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-extrabold uppercase font-mono-tech text-slate-700 mb-1">Categoría *</label>
+                        <select id="new-term-category" class="tf-select w-full">
+                            <option value="Protecciones">Aparamenta y Protecciones</option>
+                            <option value="Mando">Mando y Maniobra</option>
+                            <option value="Domotica">Automatismos y Domótica</option>
+                            <option value="Conductores">Conductores y Canalizaciones</option>
+                            <option value="Herramientas">Herramientas de Taller</option>
+                            <option value="Senalizacion">Señalización y Acústica</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold uppercase font-mono-tech text-slate-700 mb-1">Término Coloquial (A evitar)</label>
+                        <input type="text" id="new-term-colloquial" placeholder="Ej. Sensor de luz" class="tf-input w-full">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-extrabold uppercase font-mono-tech text-slate-700 mb-1">Definición Técnica (Para Memorias) *</label>
+                    <textarea id="new-term-def" required rows="3" placeholder="Explica qué es y para qué sirve en la instalación..." class="tf-input w-full"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-extrabold uppercase font-mono-tech text-slate-700 mb-1">Foto del Material / Herramienta (Opcional)</label>
+                    <input type="file" id="new-term-image" accept="image/*" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border file:border-slate-400 file:text-xs file:font-bold file:bg-slate-100 file:text-slate-800 hover:file:bg-slate-200">
+                    <p class="text-[11px] text-slate-500 mt-1">Si no subes foto, se asignará un esquema técnico SVG automáticamente.</p>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-extrabold uppercase font-mono-tech text-slate-700 mb-1">Anotación Personal / Truco de Taller</label>
+                    <input type="text" id="new-term-note" placeholder="Ej. Recordar conectar siempre el neutro a la izquierda (N)" class="tf-input w-full">
+                </div>
+
+                <div class="flex justify-end gap-2 pt-3 border-t border-slate-200">
+                    <button type="button" onclick="closeAddTermModal()" class="btn-tech">Cancelar</button>
+                    <button type="submit" class="btn-tech btn-tech-green">💾 Guardar en Diccionario</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- LÓGICA JAVASCRIPT DE LA APLICACIÓN         -->
+    <!-- ========================================== -->
+    <script>
+        // --- 1. ESQUEMAS SVG TÉCNICOS INTEGRADOS ---
+        const svgDiagrams = {
+            pia: `<svg viewBox="0 0 200 130" class="w-full h-32 bg-slate-100 rounded border border-slate-300 p-2">
+                    <rect x="65" y="15" width="70" height="100" rx="6" fill="#ffffff" stroke="#334155" stroke-width="3"/>
+                    <line x1="65" y1="45" x2="135" y2="45" stroke="#94a3b8" stroke-width="2"/>
+                    <line x1="65" y1="85" x2="135" y2="85" stroke="#94a3b8" stroke-width="2"/>
+                    <rect x="85" y="55" width="30" height="20" rx="3" fill="#0284c7"/>
+                    <circle cx="85" cy="28" r="5" fill="#475569"/>
+                    <circle cx="115" cy="28" r="5" fill="#475569"/>
+                    <circle cx="85" cy="102" r="5" fill="#475569"/>
+                    <circle cx="115" cy="102" r="5" fill="#475569"/>
+                    <text x="100" y="12" font-size="9" text-anchor="middle" fill="#0f172a" font-family="Consolas, monospace" font-weight="bold">PIA 2P C16</text>
+                  </svg>`,
+            diferencial: `<svg viewBox="0 0 200 130" class="w-full h-32 bg-slate-100 rounded border border-slate-300 p-2">
+                    <rect x="55" y="15" width="90" height="100" rx="6" fill="#ffffff" stroke="#334155" stroke-width="3"/>
+                    <rect x="112" y="52" width="22" height="24" rx="3" fill="#0f172a"/>
+                    <rect x="72" y="56" width="16" height="14" rx="2" fill="#d97706"/>
+                    <text x="80" y="66" font-size="9" text-anchor="middle" fill="#fff" font-weight="bold">T</text>
+                    <circle cx="75" cy="28" r="5" fill="#475569"/>
+                    <circle cx="125" cy="28" r="5" fill="#475569"/>
+                    <text x="100" y="12" font-size="9" text-anchor="middle" fill="#0f172a" font-family="Consolas, monospace" font-weight="bold">ID 40A 30mA</text>
+                  </svg>`,
+            pelacables: `<svg viewBox="0 0 200 130" class="w-full h-32 bg-slate-100 rounded border border-slate-300 p-2">
+                    <path d="M40 95 L90 55 L110 55 L160 95" stroke="#dc2626" stroke-width="10" stroke-linecap="round" fill="none"/>
+                    <path d="M85 55 L95 25 L105 25 L115 55" stroke="#475569" stroke-width="6" fill="none"/>
+                    <circle cx="100" cy="55" r="6" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+                    <line x1="60" y1="30" x2="140" y2="30" stroke="#0284c7" stroke-width="4"/>
+                    <line x1="85" y1="30" x2="115" y2="30" stroke="#d97706" stroke-width="4"/>
+                  </svg>`,
+            conductores: `<svg viewBox="0 0 200 130" class="w-full h-32 bg-slate-100 rounded border border-slate-300 p-2">
+                    <rect x="20" y="25" width="120" height="14" rx="4" fill="#78350f"/>
+                    <line x1="140" y1="32" x2="175" y2="32" stroke="#d97706" stroke-width="6"/>
+                    <text x="25" y="20" font-size="9" fill="#78350f" font-family="Consolas, monospace" font-weight="bold">FASE (Marrón/Negro)</text>
+                    
+                    <rect x="20" y="60" width="120" height="14" rx="4" fill="#0284c7"/>
+                    <line x1="140" y1="67" x2="175" y2="67" stroke="#d97706" stroke-width="6"/>
+                    <text x="25" y="55" font-size="9" fill="#0284c7" font-family="Consolas, monospace" font-weight="bold">NEUTRO (Azul)</text>
+
+                    <rect x="20" y="95" width="120" height="14" rx="4" fill="#059669"/>
+                    <line x1="20" y1="102" x2="140" y2="102" stroke="#facc15" stroke-width="4" stroke-dasharray="10,6"/>
+                    <line x1="140" y1="102" x2="175" y2="102" stroke="#d97706" stroke-width="6"/>
+                    <text x="25" y="90" font-size="9" fill="#047857" font-family="Consolas, monospace" font-weight="bold">PROTECCIÓN CP (Verde-Amarillo)</text>
+                  </svg>`,
+            contactor: `<svg viewBox="0 0 200 130" class="w-full h-32 bg-slate-100 rounded border border-slate-300 p-2">
+                    <rect x="50" y="15" width="100" height="100" rx="6" fill="#e2e8f0" stroke="#334155" stroke-width="3"/>
+                    <rect x="75" y="45" width="50" height="35" rx="4" fill="#18202c"/>
+                    <text x="100" y="66" font-size="10" text-anchor="middle" fill="#fbbf24" font-family="Consolas, monospace" font-weight="bold">KM1 (A1-A2)</text>
+                    <text x="70" y="32" font-size="8" fill="#0f172a" font-family="Consolas, monospace" font-weight="bold">1L1 3L2 5L3</text>
+                    <text x="70" y="105" font-size="8" fill="#0f172a" font-family="Consolas, monospace" font-weight="bold">2T1 4T2 6T3</text>
+                  </svg>`,
+            polimetro: `<svg viewBox="0 0 200 130" class="w-full h-32 bg-slate-100 rounded border border-slate-300 p-2">
+                    <rect x="65" y="10" width="70" height="110" rx="10" fill="#d97706" stroke="#92400e" stroke-width="3"/>
+                    <rect x="75" y="20" width="50" height="28" rx="3" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+                    <text x="100" y="39" font-size="12" text-anchor="middle" fill="#0f172a" font-family="monospace" font-weight="bold">230.4 V</text>
+                    <circle cx="100" cy="75" r="18" fill="#18202c"/>
+                    <line x1="100" y1="75" x2="88" y2="63" stroke="#ffffff" stroke-width="3"/>
+                    <circle cx="82" cy="106" r="5" fill="#0f172a"/>
+                    <circle cx="118" cy="106" r="5" fill="#dc2626"/>
+                  </svg>`,
+            mando: `<svg viewBox="0 0 200 130" class="w-full h-32 bg-slate-100 rounded border border-slate-300 p-2">
+                    <rect x="60" y="25" width="80" height="80" rx="8" fill="#ffffff" stroke="#334155" stroke-width="3"/>
+                    <rect x="82" y="45" width="36" height="40" rx="4" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+                    <line x1="82" y1="65" x2="118" y2="65" stroke="#94a3b8" stroke-width="2"/>
+                    <circle cx="100" cy="55" r="3" fill="#dc2626"/>
+                    <text x="100" y="18" font-size="9" text-anchor="middle" fill="#0f172a" font-family="Consolas, monospace" font-weight="bold">MECANISMO MANDO</text>
+                  </svg>`,
+            canalizacion: `<svg viewBox="0 0 200 130" class="w-full h-32 bg-slate-100 rounded border border-slate-300 p-2">
+                    <rect x="30" y="25" width="140" height="22" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+                    <line x1="30" y1="31" x2="170" y2="31" stroke="#94a3b8" stroke-width="1"/>
+                    <text x="100" y="20" font-size="8" text-anchor="middle" fill="#0f172a" font-family="Consolas, monospace" font-weight="bold">CANALETA PVC</text>
+                    <path d="M30 85 Q 50 75, 70 85 T 110 85 T 150 85 T 170 85" stroke="#334155" stroke-width="14" fill="none" stroke-linecap="round"/>
+                    <path d="M30 85 Q 50 75, 70 85 T 110 85 T 150 85 T 170 85" stroke="#64748b" stroke-width="10" fill="none" stroke-dasharray="4,4"/>
+                    <text x="100" y="112" font-size="8" text-anchor="middle" fill="#0f172a" font-family="Consolas, monospace" font-weight="bold">TUBO CORRUGADO</text>
+                  </svg>`,
+            acustica: `<svg viewBox="0 0 200 130" class="w-full h-32 bg-slate-100 rounded border border-slate-300 p-2">
+                    <circle cx="100" cy="65" r="32" fill="#ffffff" stroke="#334155" stroke-width="3"/>
+                    <circle cx="100" cy="65" r="18" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+                    <path d="M142 50 Q 152 65, 142 80" stroke="#d97706" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    <path d="M150 42 Q 165 65, 150 88" stroke="#d97706" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    <text x="100" y="18" font-size="9" text-anchor="middle" fill="#0f172a" font-family="Consolas, monospace" font-weight="bold">ZUMBADOR / TIMBRE</text>
+                  </svg>`
+        };
+
+        // --- 2. ESTADO INICIAL DE LA APLICACIÓN ---
+        let currentRole = 'student';
+        let totalScans = 24;
+
+        const categoryAccentColor = {
+            Protecciones: '#dc2626',
+            Mando: '#0284c7',
+            Domotica: '#7c3aed',
+            Conductores: '#059669',
+            Herramientas: '#d97706',
+            Senalizacion: '#0f172a'
+        };
+
+        // Diccionario Técnico Inicial (Módulo 3013)
+        let dictionaryTerms = [
+            {
+                id: 1,
+                term: "Interruptor Magnetotérmico (PIA)",
+                category: "Protecciones",
+                colloquial: "Automático / Plomos",
+                definition: "Pequeño Interruptor Automático encargado de proteger los conductores de la instalación contra sobrecargas (efecto térmico) y cortocircuitos (efecto magnético).",
+                note: "C10 para alumbrado (1,5 mm²) y C16 para tomas de corriente (2,5 mm²).",
+                svgKey: "pia",
+                imageUrl: null,
+                author: "Docente (Módulo 3013)"
+            },
+            {
+                id: 2,
+                term: "Interruptor Diferencial (ID)",
+                category: "Protecciones",
+                colloquial: "El diferencial / El botón de prueba",
+                definition: "Dispositivo electromecánico de protección que desconecta el circuito cuando detecta una corriente de fuga a tierra (habitualmente 30 mA en viviendas), protegiendo a las personas contra contactos indirectos.",
+                note: "Pulsar el botón 'T' (Test) periódicamente para comprobar su disparo.",
+                svgKey: "diferencial",
+                imageUrl: null,
+                author: "Docente (Módulo 3013)"
+            },
+            {
+                id: 3,
+                term: "Interruptor Unipolar",
+                category: "Mando",
+                colloquial: "Interruptor normal / Llave de la luz",
+                definition: "Mecanismo de mando con dos bornes (entrada de fase L y vuelta de lámpara) que permite abrir o cerrar un circuito eléctrico desde un único punto.",
+                note: "Siempre debe cortar el conductor de FASE, nunca el neutro.",
+                svgKey: "mando",
+                imageUrl: null,
+                author: "Docente (Módulo 3013)"
+            },
+            {
+                id: 4,
+                term: "Conmutador Simple / de Cruce",
+                category: "Mando",
+                colloquial: "Interruptor de pasillo / El de tres cables",
+                definition: "Mecanismo que desvía la corriente entre dos salidas (bornes viajeros) permitiendo encender o apagar un punto de luz desde dos o más ubicaciones distintas.",
+                note: "Identificar siempre el borne común (L o P) frente a los dos bornes viajeros.",
+                svgKey: "mando",
+                imageUrl: null,
+                author: "Docente (Módulo 3013)"
+            },
+            {
+                id: 5,
+                term: "Pulsador (NA / NC)",
+                category: "Mando",
+                colloquial: "Botón del timbre / Interruptor que vuelve solo",
+                definition: "Mecanismo de accionamiento momentáneo que solo mantiene cerrado (NA) o abierto (NC) el circuito mientras se ejerce presión sobre su tecla, retornando por resorte.",
+                note: "Imprescindible para gobernar telerruptores, automáticos de escalera y timbres.",
+                svgKey: "mando",
+                imageUrl: null,
+                author: "Docente (Módulo 3013)"
+            },
+            {
+                id: 6,
+                term: "Telerruptor (Relé de Impulsos)",
+                category: "Domotica",
+                colloquial: "Relé paso a paso / Interruptor a distancia",
+                definition: "Interruptor electromecánico biestable comandado por impulsos eléctricos desde pulsadores en paralelo. Cada pulso cambia el estado de sus contactos (abierto/cerrado).",
+                note: "Ideal para controlar alumbrado desde 4 o más puntos sin usar conmutadores de cruce.",
+                svgKey: "contactor",
+                imageUrl: null,
+                author: "Docente (Módulo 3013)"
+            },
+            {
+                id: 7,
+                term: "Automático de Escalera (Minutero)",
+                category: "Domotica",
+                colloquial: "Temporizador de la luz",
+                definition: "Dispositivo temporizador modular que conecta un circuito de alumbrado al recibir un pulso y lo desconecta automáticamente tras transcurrir el tiempo programado.",
+                note: "Comprobar en el esquema si el montaje es a 3 hilos o a 4 hilos.",
+                svgKey: "pia",
+                imageUrl: null,
+                author: "Docente (Módulo 3013)"
+            },
+            {
+                id: 8,
+                term: "Contactor Electromagnético",
+                category: "Domotica",
+                colloquial: "Relé gordo / Interruptor automático",
+                definition: "Aparato de maniobra mecánico accionado por un electroimán (bobina A1-A2) que permite abrir o cerrar circuitos de potencia a distancia mediante pulsadores o autómatas.",
+                note: "Diferenciar siempre los bornes de la bobina (A1-A2) de los contactos principales (1-2, 3-4, 5-6).",
+                svgKey: "contactor",
+                imageUrl: null,
+                author: "Docente (Módulo 3013)"
+            },
+            {
+                id: 9,
+                term: "Relé de Estado Sólido (SSR)",
+                category: "Domotica",
+                colloquial: "Relé electrónico / Relé silencioso",
+                definition: "Dispositivo de conmutación electrónica sin partes móviles (usa semiconductores como triacs o tiristores) que permite activar cargas rápidamente y sin desgaste mecánico.",
+                note: "No hace 'clic' al conmutar y suele requerir disipador si maneja altas intensidades.",
+                svgKey: "contactor",
+                imageUrl: null,
+                author: "Docente (Módulo 3013)"
+            },
+            {
+                id: 10,
+                term: "Zumbador / Timbre Eléctrico",
+                category: "Senalizacion",
+                colloquial: "Chicharra / Avisador",
+                definition: "Receptor electromagnético o piezoeléctrico que transforma la energía eléctrica en una señal acústica de aviso al ser accionado mediante un pulsador.",
+                note: "Verificar siempre la tensión nominal de trabajo (230V AC o 12V/24V con transformador).",
+                svgKey: "acustica",
+                imageUrl: null,
+                author: "Docente (Módulo 3013)"
+            },
+            {
+                id: 11,
+                term: "Conductor de Protección (CP)",
+                category: "Conductores",
+                colloquial: "Cable de tierra",
+                definition: "Conductor de color verde-amarillo que conecta las masas metálicas de los receptores con la toma de tierra del edificio para evitar tensiones peligrosas.",
+                note: "Nunca debe pasar por interruptores ni magnetotérmicos; va directo a la borna de tierra.",
+                svgKey: "conductores",
+                imageUrl: null,
+                author: "Docente (Módulo 3013)"
+            },
+            {
+                id: 12,
+                term: "Canaleta Protectora y Tubo Corrugado",
+                category: "Conductores",
+                colloquial: "Plástico de los cables / Macarrón",
+                definition: "Canalizaciones eléctricas aislantes destinadas a alojar y proteger mecánicamente los conductores en montajes superficiales (canaleta) o empotrados (tubo corrugado).",
+                note: "Cortar las esquinas de la canaleta a inglete (45°) para un acabado profesional en el panel.",
+                svgKey: "canalizacion",
+                imageUrl: null,
+                author: "Docente (Módulo 3013)"
+            },
+            {
+                id: 13,
+                term: "Borna / Regleta de Conexión",
+                category: "Conductores",
+                colloquial: "Ficha de empalme / Clema",
+                definition: "Elemento aislante con bornes metálicos atornillables o de presión utilizado para realizar derivaciones y uniones seguras entre conductores dentro de las cajas de registro.",
+                note: "No debe quedar cobre desnudo asomando fuera del cuerpo aislante de la borna.",
+                svgKey: "conductores",
+                imageUrl: null,
+                author: "Docente (Módulo 3013)"
+            },
+            {
+                id: 14,
+                term: "Tenaza Pelacables",
+                category: "Herramientas",
+                colloquial: "Alicates de pelar / Tijeras",
+                definition: "Herramienta manual aislada (1000V) diseñada para retirar el aislamiento exterior de los conductores eléctricos sin dañar ni seccionar los hilos de cobre interiores.",
+                note: "Ajustar el tornillo regulador a la sección del cable (1,5 o 2,5 mm²).",
+                svgKey: "pelacables",
+                imageUrl: null,
+                author: "Docente (Módulo 3013)"
+            },
+            {
+                id: 15,
+                term: "Polímetro / Multímetro Digital",
+                category: "Herramientas",
+                colloquial: "Aparato de medir luz",
+                definition: "Instrumento de medida portátil utilizado para comprobar magnitudes eléctricas como tensión (V en paralelo), intensidad (A en serie) y continuidad/resistencia (Ω sin tensión).",
+                note: "¡IMPORTANTE! Nunca medir continuidad ni ohmios con el panel conectado a 230V.",
+                svgKey: "polimetro",
+                imageUrl: null,
+                author: "Docente (Módulo 3013)"
+            },
+            {
+                id: 16,
+                term: "Base de Toma de Corriente (2P+T)",
+                category: "Mando",
+                colloquial: "Enchufe",
+                definition: "Mecanismo receptor destinado a permitir la conexión segura de clavijas de aparatos eléctricos a la red de alimentación, disponiendo de polos de fase, neutro y toma de tierra.",
+                note: "Cablear con sección de 2,5 mm² y proteger con PIA de 16A.",
+                svgKey: "mando",
+                imageUrl: null,
+                author: "Docente (Módulo 3013)"
+            }
+        ];
+
+        // Base de datos acumulada de errores frecuentes (Para el docente)
+        let frequentErrors = [
+            { bad: "Plomos / Automático", good: "Interruptor Magnetotérmico (PIA)", count: 14, reason: "Uso de lenguaje doméstico en lugar de reglamentario (REBT)." },
+            { bad: "Cable de tierra", good: "Conductor de Protección (CP)", count: 11, reason: "Omisión del término técnico 'conductor' y código de colores." },
+            { bad: "Interruptor de pasillo", good: "Conmutador simple / de cruce", count: 10, reason: "No diferenciar entre interruptor unipolar y conmutador." },
+            { bad: "Pelar con tijeras", good: "Mecanizado con tenaza pelacables", count: 9, reason: "Descripción de mala praxis en taller (riesgo de corte de hilos)." },
+            { bad: "Macarrón / Plástico", good: "Tubo corrugado / Canaleta protectora", count: 8, reason: "Vocabulario informal al describir las canalizaciones." },
+            { bad: "Ficha / Cables juntados", good: "Borna / Regleta de conexión", count: 6, reason: "No especificar el elemento de unión homologado en caja de registro." }
+        ];
+
+        function updateTopHudCounters() {
+            const hudTerms = document.getElementById('hud-terms-count');
+            const hudScans = document.getElementById('hud-scans-count');
+            if (hudTerms) hudTerms.textContent = `${dictionaryTerms.length} TÉRMINOS`;
+            if (hudScans) hudScans.textContent = `${totalScans} REG.`;
+        }
+
+        // --- 3. CAMBIO DE ROL Y PESTAÑAS ---
+        function setRole(role) {
+            currentRole = role;
+            const btnStudent = document.getElementById('btn-role-student');
+            const btnTeacher = document.getElementById('btn-role-teacher');
+            const tabAnalytics = document.getElementById('tab-analytics');
+
+            if (role === 'student') {
+                btnStudent.className = "px-3 py-1.5 rounded-md text-xs font-extrabold font-mono-tech transition-all bg-red-600 text-white shadow";
+                btnTeacher.className = "px-3 py-1.5 rounded-md text-xs font-extrabold font-mono-tech text-slate-300 hover:text-white transition-all";
+                tabAnalytics.classList.add('hidden');
+                if (!document.getElementById('view-analytics').classList.contains('hidden')) {
+                    switchTab('dictionary');
+                }
+                showToast("👷‍♂️ Modo Alumnado activado: Consulta el glosario y revisa tu memoria.", "info");
+            } else {
+                btnTeacher.className = "px-3 py-1.5 rounded-md text-xs font-extrabold font-mono-tech transition-all bg-red-600 text-white shadow";
+                btnStudent.className = "px-3 py-1.5 rounded-md text-xs font-extrabold font-mono-tech text-slate-300 hover:text-white transition-all";
+                tabAnalytics.classList.remove('hidden');
+                switchTab('analytics');
+                showToast("🛡️ Modo Docente activado: Acceso a estadísticas de errores frecuentes.", "success");
+            }
+        }
+
+        function switchTab(tabName) {
+            ['dictionary', 'scanner', 'flashcards', 'analytics'].forEach(view => {
+                const viewEl = document.getElementById(`view-${view}`);
+                if (viewEl) viewEl.classList.add('hidden');
+                const tabBtn = document.getElementById(`tab-${view}`);
+                if (tabBtn) {
+                    tabBtn.classList.remove('active-beacon');
+                }
+            });
+
+            const targetView = document.getElementById(`view-${tabName}`);
+            if (targetView) targetView.classList.remove('hidden');
+            const activeTab = document.getElementById(`tab-${tabName}`);
+            if (activeTab) {
+                activeTab.classList.add('active-beacon');
+            }
+
+            if (tabName === 'flashcards') renderFlashcards();
+            if (tabName === 'analytics') renderAnalytics();
+        }
+
+        // --- 4. RENDERIZADO DEL DICCIONARIO TÉCNICO ---
+        function renderDictionary() {
+            const grid = document.getElementById('dictionary-grid');
+            const searchQuery = document.getElementById('search-input').value.toLowerCase();
+            const categoryFilter = document.getElementById('category-filter').value;
+
+            updateTopHudCounters();
+
+            const filtered = dictionaryTerms.filter(item => {
+                const matchesSearch = item.term.toLowerCase().includes(searchQuery) ||
+                                      item.definition.toLowerCase().includes(searchQuery) ||
+                                      (item.colloquial && item.colloquial.toLowerCase().includes(searchQuery));
+                const matchesCategory = categoryFilter === 'all' || item.category === categoryFilter;
+                return matchesSearch && matchesCategory;
+            });
+
+            grid.innerHTML = '';
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12 panel-box">
+                        <i class="fa-solid fa-folder-open text-4xl text-slate-300 mb-3"></i>
+                        <p class="text-slate-700 font-bold">No se encontraron términos con ese filtro.</p>
+                        <button onclick="openAddTermModal()" class="btn-tech btn-tech-red mt-3">➕ Añadir este término al diccionario</button>
+                    </div>`;
+                return;
+            }
+
+            filtered.forEach(item => {
+                const accent = categoryAccentColor[item.category] || '#0284c7';
+                const visualContent = item.imageUrl 
+                    ? `<img src="${item.imageUrl}" alt="${item.term}" class="w-full h-32 object-cover rounded border border-slate-300">`
+                    : (svgDiagrams[item.svgKey] || svgDiagrams.pia);
+
+                const card = document.createElement('div');
+                card.className = "dict-card";
+                card.style.borderLeftColor = accent;
+                card.innerHTML = `
+                    <div class="p-4 space-y-2.5">
+                        <div class="flex justify-between items-center gap-2">
+                            <span class="font-mono-tech text-[10px] font-black uppercase px-2 py-0.5 rounded bg-slate-900 text-white">
+                                ${item.category}
+                            </span>
+                            <span class="font-mono-tech text-[10px] text-slate-500 font-bold">${item.author}</span>
+                        </div>
+
+                        ${visualContent}
+
+                        <div>
+                            <h3 class="text-base font-black text-slate-900 leading-snug">${item.term}</h3>
+                            ${item.colloquial ? `<p class="font-mono-tech text-[11px] text-red-700 font-bold mt-0.5"><i class="fa-solid fa-ban mr-1"></i>Evitar: "${item.colloquial}"</p>` : ''}
+                        </div>
+
+                        <p class="text-xs text-slate-700 leading-relaxed">${item.definition}</p>
+                    </div>
+
+                    <div class="bg-slate-100 px-4 py-2.5 border-t border-slate-300 space-y-1.5">
+                        <label class="block font-mono-tech text-[10px] font-black text-slate-600 uppercase">
+                            <i class="fa-solid fa-pen-to-square mr-1 text-amber-600"></i>Anotación para Flashcard:
+                        </label>
+                        <input type="text" value="${item.note || ''}" onchange="updateTermNote(${item.id}, this.value)" placeholder="Añade tu truco de taller..." class="tf-input w-full text-xs py-1.5 px-2.5">
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function updateTermNote(id, newNote) {
+            const term = dictionaryTerms.find(t => t.id === id);
+            if (term) {
+                term.note = newNote;
+                showToast("💾 Anotación guardada en tu Flashcard.", "success");
+            }
+        }
+
+        // --- 5. MODAL AÑADIR TÉRMINO ---
+        function openAddTermModal() {
+            document.getElementById('add-term-modal').classList.add('open');
+        }
+
+        function closeAddTermModal() {
+            document.getElementById('add-term-modal').classList.remove('open');
+            document.getElementById('add-term-form').reset();
+        }
+
+        function handleAddTerm(e) {
+            e.preventDefault();
+            const name = document.getElementById('new-term-name').value.trim();
+            const category = document.getElementById('new-term-category').value;
+            const colloquial = document.getElementById('new-term-colloquial').value.trim();
+            const def = document.getElementById('new-term-def').value.trim();
+            const note = document.getElementById('new-term-note').value.trim();
+            const fileInput = document.getElementById('new-term-image');
+
+            const saveEntry = (imgUrl) => {
+                dictionaryTerms.unshift({
+                    id: Date.now(),
+                    term: name,
+                    category: category,
+                    colloquial: colloquial,
+                    definition: def,
+                    note: note,
+                    svgKey: 'contactor',
+                    imageUrl: imgUrl,
+                    author: currentRole === 'teacher' ? 'Docente (3013)' : 'Operario/a'
+                });
+                closeAddTermModal();
+                renderDictionary();
+                showToast(`✅ "${name}" añadido al glosario acumulativo.`, "success");
+            };
+
+            if (fileInput.files && fileInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    saveEntry(event.target.result);
+                };
+                reader.readAsDataURL(fileInput.files[0]);
+            } else {
+                saveEntry(null);
+            }
+        }
+
+        // --- 6. ESCÁNER Y REVISOR DE MEMORIAS (100% AUTÓNOMO Y PORTABLE) ---
+        function loadSampleMemoria() {
+            document.getElementById('memoria-input').value = 
+                "En la práctica de hoy en el panel del taller hemos montado un circuito con un automático de 16A, un diferencial y un interruptor de pasillo junto con un botón del timbre para activar el temporizador de la luz. Pasamos los cables por el macarrón y la canaleta, cortamos el cable de tierra con unas tijeras y los juntamos con cinta aislante antes de conectar el enchufe. Al final medimos con el aparato de medir luz que llegaban 230V.";
+        }
+
+        function analyzeMemoria() {
+            const text = document.getElementById('memoria-input').value.trim();
+            if (!text) {
+                showToast("⚠️ Escribe o pega el texto de tu memoria antes de escanear.", "error");
+                return;
+            }
+
+            const btn = document.getElementById('btn-scan-memoria');
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Analizando vocabulario técnico...`;
+
+            setTimeout(() => {
+                const lowerText = text.toLowerCase();
+                const goodFound = [];
+                const badFound = [];
+
+                dictionaryTerms.forEach(item => {
+                    const keywords = item.term.toLowerCase().split(/[\s()/]+/).filter(w => w.length > 4);
+                    if (keywords.some(kw => lowerText.includes(kw))) {
+                        goodFound.push(item.term);
+                    }
+                });
+
+                const errorRules = [
+                    { trigger: ["automático de", "un automático", "plomos"], bad: "Automático / Plomos", good: "Interruptor Magnetotérmico (PIA)", reason: "Usa la denominación técnica reglamentaria." },
+                    { trigger: ["cable de tierra"], bad: "Cable de tierra", good: "Conductor de Protección (CP)", reason: "Debe denominarse Conductor de Protección (verde-amarillo)." },
+                    { trigger: ["interruptor de pasillo", "llave de la luz"], bad: "Interruptor de pasillo / Llave", good: "Conmutador simple / de cruce", reason: "Diferencia técnicamente entre interruptor unipolar y conmutador." },
+                    { trigger: ["botón del timbre", "botón"], bad: "Botón", good: "Pulsador (NA)", reason: "Un mecanismo de retorno por muelle se denomina pulsador." },
+                    { trigger: ["temporizador de la luz"], bad: "Temporizador de la luz", good: "Automático de escalera (Minutero)", reason: "Emplea el nombre técnico del aparato modular." },
+                    { trigger: ["macarrón"], bad: "Macarrón", good: "Tubo corrugado", reason: "Evita jerga de obra; usa 'tubo corrugado'." },
+                    { trigger: ["tijeras", "cuchillo"], bad: "Cortar/pelar con tijeras", good: "Tenaza pelacables aislada", reason: "Especifica la herramienta homologada de taller." },
+                    { trigger: ["cinta aislante", "juntamos"], bad: "Unir con cinta aislante", good: "Borna / Regleta de conexión", reason: "Prohibido realizar empalmes solo con cinta según REBT." },
+                    { trigger: ["enchufe"], bad: "Enchufe", good: "Base de toma de corriente (2P+T)", reason: "Término coloquial; usa 'base de toma de corriente'." },
+                    { trigger: ["aparato de medir"], bad: "Aparato de medir luz", good: "Polímetro / Multímetro digital", reason: "Nombra correctamente el instrumento de medida." },
+                    { trigger: ["chicharra"], bad: "Chicharra", good: "Zumbador / Timbre eléctrico", reason: "Nombra correctamente el receptor acústico." }
+                ];
+
+                errorRules.forEach(rule => {
+                    if (rule.trigger.some(t => lowerText.includes(t))) {
+                        badFound.push(rule);
+                        recordTeacherError(rule.bad, rule.good, rule.reason);
+                    }
+                });
+
+                const improvedParagraph = generateLocalImprovedText(text);
+
+                let score = 100 - (badFound.length * 11) + (goodFound.length * 4);
+                score = Math.max(20, Math.min(100, score));
+
+                document.getElementById('scanner-placeholder').classList.add('hidden');
+                document.getElementById('scanner-results').classList.remove('hidden');
+
+                const scoreBadge = document.getElementById('scan-score');
+                scoreBadge.textContent = `${score}%`;
+                scoreBadge.className = score >= 75 
+                    ? "font-mono-tech px-3 py-1 rounded text-sm font-black bg-emerald-100 text-emerald-800 border border-emerald-400"
+                    : "font-mono-tech px-3 py-1 rounded text-sm font-black bg-amber-100 text-amber-900 border border-amber-400";
+
+                const goodContainer = document.getElementById('scan-good-terms');
+                goodContainer.innerHTML = goodFound.length 
+                    ? goodFound.map(g => `<span class="px-2 py-0.5 bg-emerald-100 text-emerald-900 border border-emerald-400 rounded font-mono-tech text-[11px] font-bold">${g}</span>`).join('')
+                    : `<span class="text-xs text-slate-500 italic">No se han detectado términos avanzados aún.</span>`;
+
+                const badContainer = document.getElementById('scan-bad-terms');
+                badContainer.innerHTML = badFound.length
+                    ? badFound.map(b => `
+                        <div class="bg-white p-2.5 rounded border-l-4 border-l-red-600 border border-slate-300 flex flex-col gap-1">
+                            <div class="flex items-center justify-between text-xs font-mono-tech">
+                                <span class="line-through text-red-700 font-bold">${b.bad}</span>
+                                <i class="fa-solid fa-arrow-right text-slate-400"></i>
+                                <span class="font-black text-emerald-700">${b.good}</span>
+                            </div>
+                            <p class="text-[11px] text-slate-600">${b.reason}</p>
+                        </div>`).join('')
+                    : `<p class="text-xs text-emerald-700 font-bold">✔ ¡Excelente! No se han detectado expresiones coloquiales.</p>`;
+
+                document.getElementById('scan-improved-text').textContent = improvedParagraph;
+
+                totalScans++;
+                updateTopHudCounters();
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-microscope"></i> Escanear y Revisar Memoria`;
+                showToast("✍️ Memoria auditada. Resultados registrados en la base docente.", "success");
+            }, 350);
+        }
+
+        function generateLocalImprovedText(original) {
+            return original
+                .replace(/automático de (\d+A)/gi, "Interruptor Magnetotérmico (PIA) de $1")
+                .replace(/un automático/gi, "un Interruptor Magnetotérmico (PIA)")
+                .replace(/plomos/gi, "Interruptores Magnetotérmicos (PIA)")
+                .replace(/diferencial/gi, "Interruptor Diferencial (ID)")
+                .replace(/interruptor de pasillo/gi, "conmutador simple")
+                .replace(/botón del timbre/gi, "pulsador (NA)")
+                .replace(/temporizador de la luz/gi, "automático de escalera")
+                .replace(/macarrón/gi, "tubo corrugado")
+                .replace(/cable de tierra/gi, "conductor de protección (verde-amarillo)")
+                .replace(/tijeras/gi, "tenaza pelacables homologada")
+                .replace(/cinta aislante/gi, "bornas de conexión")
+                .replace(/enchufe/gi, "base de toma de corriente 2P+T")
+                .replace(/aparato de medir luz/gi, "polímetro digital")
+                .replace(/chicharra/gi, "zumbador eléctrico");
+        }
+
+        function recordTeacherError(bad, good, reason) {
+            const existing = frequentErrors.find(e => e.good === good);
+            if (existing) {
+                existing.count++;
+            } else {
+                frequentErrors.push({ bad, good, count: 1, reason });
+            }
+            frequentErrors.sort((a, b) => b.count - a.count);
+        }
+
+        // --- 7. FLASHCARDS Y EXPORTACIÓN PDF ---
+        function renderFlashcards() {
+            const grid = document.getElementById('flashcards-grid');
+            grid.innerHTML = '';
+
+            dictionaryTerms.forEach((item, index) => {
+                const visualContent = item.imageUrl 
+                    ? `<img src="${item.imageUrl}" alt="${item.term}" class="w-24 h-24 object-cover rounded border border-slate-300 flex-shrink-0">`
+                    : `<div class="w-28 flex-shrink-0">${svgDiagrams[item.svgKey] || svgDiagrams.pia}</div>`;
+
+                const card = document.createElement('div');
+                card.className = "flashcard-print bg-white border-2 border-slate-400 rounded-lg p-4 shadow-sm flex flex-col justify-between gap-3";
+                card.innerHTML = `
+                    <div class="flex justify-between items-center border-b border-dashed border-slate-300 pb-1.5">
+                        <span class="font-mono-tech text-[11px] font-black text-red-600 uppercase">FLASHCARD #${String(index + 1).padStart(2, '0')} • ${item.category}</span>
+                        <span class="font-mono-tech text-[10px] text-slate-500"><i class="fa-solid fa-scissors mr-1"></i>Recortable</span>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        ${visualContent}
+                        <div>
+                            <h3 class="text-sm font-black text-slate-900">${item.term}</h3>
+                            <p class="text-xs text-slate-700 mt-1 leading-relaxed">${item.definition}</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-amber-50 border border-amber-300 rounded p-2.5">
+                        <p class="font-mono-tech text-[10px] font-black text-amber-900 uppercase mb-0.5">
+                            <i class="fa-solid fa-note-sticky mr-1"></i>Mis Apuntes de Taller:
+                        </p>
+                        <p class="text-xs text-slate-800 italic">${item.note || 'Sin anotaciones personales aún.'}</p>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function exportToPDF() {
+            renderFlashcards();
+            showToast("🖨️ Preparando formato imprimible A4 de Flashcards...", "info");
+            setTimeout(() => {
+                window.print();
+            }, 350);
+        }
+
+        // --- 8. PANEL DOCENTE (ESTADÍSTICAS Y REPASOS) ---
+        function renderAnalytics() {
+            document.getElementById('stat-scans').textContent = totalScans;
+            document.getElementById('stat-terms').textContent = dictionaryTerms.length;
+            if (frequentErrors.length > 0) {
+                document.getElementById('stat-top-error').textContent = frequentErrors[0].bad;
+            }
+
+            const tbody = document.getElementById('errors-table-body');
+            tbody.innerHTML = '';
+
+            frequentErrors.forEach(err => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-100";
+                tr.innerHTML = `
+                    <td class="py-2.5 px-3 font-mono-tech font-bold text-red-700">${err.bad}</td>
+                    <td class="py-2.5 px-3 font-bold text-slate-900">${err.good}</td>
+                    <td class="py-2.5 px-3 text-center">
+                        <span class="font-mono-tech px-2 py-0.5 rounded text-[11px] font-black bg-red-100 text-red-800 border border-red-300">${err.count} op.</span>
+                    </td>
+                    <td class="py-2.5 px-3 text-xs text-slate-600">${err.reason}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function generateLessonPlan() {
+            const top1 = frequentErrors[0] || { bad: "Automático", good: "Interruptor Magnetotérmico (PIA)" };
+            const top2 = frequentErrors[1] || { bad: "Cable de tierra", good: "Conductor de Protección" };
+
+            const content = document.getElementById('lesson-plan-content');
+            content.innerHTML = `
+                <p class="font-mono-tech font-black text-emerald-800 text-[11px] uppercase"><i class="fa-solid fa-check-double mr-1"></i>Plan Actualizado Automáticamente</p>
+                <p class="font-extrabold text-sky-900">1. Reto de Etiquetado en Panel (10 min):</p>
+                <p class="leading-relaxed">Entregar etiquetas adhesivas al alumnado para que señalen sobre el bastidor el <strong>${top1.good}</strong> (evitando llamarlo <em>"${top1.bad}"</em>).</p>
+                <p class="font-extrabold text-sky-900">2. Dictado Técnico Express (10 min):</p>
+                <p class="leading-relaxed">Redactar 3 líneas describiendo el conexionado del <strong>${top2.good}</strong> antes de dar tensión al cuadro de prácticas.</p>
+            `;
+            showToast("✅ Píldora de repaso actualizada según los últimos fallos.", "success");
+        }
+
+        // --- 9. SISTEMA DE NOTIFICACIONES TOAST (ESTILO TALLER) ---
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const borders = {
+                success: 'border-l-emerald-500',
+                error: 'border-l-red-500',
+                info: 'border-l-sky-400'
+            };
+            toast.className = `bg-slate-900 text-white border-l-4 ${borders[type]} px-4 py-2.5 rounded-lg shadow-xl text-xs font-bold flex items-center gap-2 fade-in`;
+            toast.innerHTML = `<span>${message}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.remove();
+            }, 3500);
+        }
+
+        // Inicialización al cargar
+        window.onload = function() {
+            renderDictionary();
+        };
+    </script>
+</body>
+</html>
