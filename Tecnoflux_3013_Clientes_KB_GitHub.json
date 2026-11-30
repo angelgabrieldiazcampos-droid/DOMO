@@ -1,0 +1,286 @@
+{
+  "_tipo": "TECNOFLUX_3013_CLIENT_KB_LAYPERSON_V1",
+  "_repo": "https://github.com/angelgabrieldiazcampos-droid/DOMO",
+  "_filosofia": "Los clientes no son electricistas: plantean el problema cotidiano con naturalidad y animan al alumno a investigar dando pistas sobre normas, seguridad, planos, medidas y comprobaciones.",
+  "generalLaypersonHints": [
+    {
+      "id": "kb_01_seguridad_prl",
+      "keywords": [
+        "seguridad",
+        "prl",
+        "epi",
+        "guante",
+        "peligro",
+        "corriente",
+        "calambre",
+        "tocar"
+      ],
+      "clientReply": "Yo de chispas no entiendo, pero por favor trabaja sin tensión y con tus guantes y herramientas aisladas. Mira en la ficha qué comprobaciones hay que hacer en frío antes de dar luz."
+    },
+    {
+      "id": "kb_02_esquema_previo",
+      "keywords": [
+        "esquema",
+        "dibujo",
+        "pintar",
+        "plantilla",
+        "regla",
+        "antes"
+      ],
+      "clientReply": "A mí me gusta ver el dibujo claro antes de que nadie toque un cable. Revisa qué tipo de esquema toca (multifilar, plano o unifilar) y qué símbolos usa cada aparato."
+    },
+    {
+      "id": "kb_03_multifilar",
+      "keywords": [
+        "multifilar",
+        "cables",
+        "hilos",
+        "bornas",
+        "conexion",
+        "conexión"
+      ],
+      "clientReply": "No sabría cablearlo yo, pero el técnico anterior me dijo que en el multifilar se ve cada hilo llegando a su borna. Comprueba bien por dónde entra la fase y por dónde vuelve el neutro."
+    },
+    {
+      "id": "kb_04_unifilar",
+      "keywords": [
+        "unifilar",
+        "rayitas",
+        "oblicuas",
+        "seccion",
+        "sección"
+      ],
+      "clientReply": "En los planos de obra solo veo una línea con unas rayitas cruzadas. Investiga cuántos conductores van por cada tubo y qué sección pide el reglamento para luz y para enchufes."
+    },
+    {
+      "id": "kb_05_plano_edificio",
+      "keywords": [
+        "plano",
+        "edificio",
+        "habitacion",
+        "habitación",
+        "pared",
+        "techo",
+        "puerta",
+        "sitio"
+      ],
+      "clientReply": "Fíjate en el plano de mi local/vivienda: piensa dónde queda más cómodo accionar el mando al entrar y por qué paredes o techo irían los tubos rectos a 90 grados."
+    },
+    {
+      "id": "kb_06_colores_rebt",
+      "keywords": [
+        "color",
+        "colores",
+        "marron",
+        "marrón",
+        "azul",
+        "verde",
+        "amarillo",
+        "negro",
+        "gris"
+      ],
+      "clientReply": "Sé que los cables llevan colores por algo, pero yo no los distingo. Mira el reglamento para no confundir fase, neutro y el cable verde-amarillo de tierra."
+    },
+    {
+      "id": "kb_07_secciones",
+      "keywords": [
+        "grosor",
+        "1,5",
+        "2,5",
+        "mm2",
+        "mm²",
+        "calibre"
+      ],
+      "clientReply": "Me suena que los cables de los enchufes son más gordos que los de las bombillas. Comprueba en la lista de materiales qué sección corresponde a cada circuito."
+    },
+    {
+      "id": "kb_08_tierra_pe",
+      "keywords": [
+        "tierra",
+        "pe",
+        "derivacion",
+        "derivación",
+        "masa",
+        "chasis"
+      ],
+      "clientReply": "Lo que más me preocupa es que nadie reciba una descarga si falla un aparato. Verifica con el polímetro que la toma de tierra tiene continuidad hasta el cuadro."
+    },
+    {
+      "id": "kb_09_protecciones_cuadro",
+      "keywords": [
+        "cuadro",
+        "pia",
+        "diferencial",
+        "magnetotermico",
+        "magnetotérmico",
+        "salta",
+        "dispara",
+        "c1",
+        "c2"
+      ],
+      "clientReply": "En mi cuadro hay varios interruptores que saltan si algo va mal. Investiga cuál protege contra fugas a tierra y cuáles separan el alumbrado de las tomas de corriente."
+    },
+    {
+      "id": "kb_10_polimetro_tension",
+      "keywords": [
+        "polimetro",
+        "polímetro",
+        "tension",
+        "tensión",
+        "voltaje",
+        "230",
+        "medir"
+      ],
+      "clientReply": "Yo tengo un polímetro en casa pero no sé ni dónde poner la ruleta. Revisa en qué escala se miden los 230 V en alterna y qué valores deberían salir en cada punto."
+    },
+    {
+      "id": "kb_11_polimetro_intensidad",
+      "keywords": [
+        "intensidad",
+        "amperio",
+        "amperios",
+        "consumo",
+        "corriente"
+      ],
+      "clientReply": "Me interesa saber cuánto consume cuando está encendido. Acuérdate de cómo se conecta el aparato para medir amperios sin hacer un cortocircuito."
+    },
+    {
+      "id": "kb_12_polimetro_continuidad",
+      "keywords": [
+        "continuidad",
+        "pitido",
+        "resistencia",
+        "ohm",
+        "ohmios",
+        "sin tension",
+        "sin tensión"
+      ],
+      "clientReply": "Antes de enchufar nada, ¿cómo sabes si un cable está cortado o hace buen contacto? Investiga la prueba de continuidad sin tensión en bornas."
+    },
+    {
+      "id": "kb_13_serie_vs_paralelo",
+      "keywords": [
+        "serie",
+        "paralelo",
+        "mixto",
+        "ilumina poco",
+        "apagan todas",
+        "reparte"
+      ],
+      "clientReply": "A veces veo luces que alumbran a medias o que si se funde una se apagan las demás. Comprueba cómo se reparte la tensión en serie frente a paralelo."
+    },
+    {
+      "id": "kb_14_conmutada_cruzamiento",
+      "keywords": [
+        "conmutada",
+        "conmutador",
+        "cruzamiento",
+        "cruce",
+        "pasillo",
+        "dos puntos",
+        "tres puntos",
+        "cuatro puntos",
+        "viajero"
+      ],
+      "clientReply": "Quiero poder encender y apagar desde varios sitios sin dar vueltas a oscuras. Investiga qué bornas son el común y cuáles son los viajeros entre mecanismos."
+    },
+    {
+      "id": "kb_15_telerruptor_minutero",
+      "keywords": [
+        "telerruptor",
+        "minutero",
+        "escalera",
+        "temporizado",
+        "pulsador",
+        "bobina",
+        "3 hilos",
+        "4 hilos"
+      ],
+      "clientReply": "En los portales se pulsa un botón y la luz se mantiene o se apaga sola al rato. Mira cómo funciona la bobina y la diferencia de cableado a 3 o 4 hilos."
+    },
+    {
+      "id": "kb_16_horario_dimmer",
+      "keywords": [
+        "horario",
+        "reloj",
+        "programar",
+        "dimmer",
+        "regular",
+        "intensidad luminica",
+        "pastilla"
+      ],
+      "clientReply": "Me gustaría que la luz se regule o se encienda sola a ciertas horas. Revisa qué necesita el reloj o el regulador para funcionar y si las bombillas son regulables."
+    },
+    {
+      "id": "kb_17_fluorescente_led",
+      "keywords": [
+        "fluorescente",
+        "reactancia",
+        "cebador",
+        "balasto",
+        "tubo led",
+        "t8",
+        "zocalo",
+        "zócalo"
+      ],
+      "clientReply": "Tengo pantallas antiguas de tubos y quiero pasarlas a LED sin que peguen un chispazo. Investiga si el tubo LED se alimenta por uno o por dos extremos y qué hay que quitar."
+    },
+    {
+      "id": "kb_18_crepuscular_pir",
+      "keywords": [
+        "crepuscular",
+        "pir",
+        "presencia",
+        "movimiento",
+        "fotocelula",
+        "fotocélula",
+        "noche",
+        "lux"
+      ],
+      "clientReply": "Para ahorrar quiero que solo encienda de noche y cuando pase alguien. Piensa en qué orden van el sensor de luz y el detector de presencia."
+    },
+    {
+      "id": "kb_19_canalizaciones_empalmes",
+      "keywords": [
+        "tubo",
+        "grapa",
+        "caja",
+        "registro",
+        "wago",
+        "clema",
+        "ficha",
+        "pelado",
+        "cobre",
+        "coca"
+      ],
+      "clientReply": "No quiero cables colgando ni empalmes con cinta aislante. Fíjate en la distancia de las grapas, el pelado justo del cobre y el orden dentro de la caja de registro."
+    },
+    {
+      "id": "kb_20_averia_diagnostico",
+      "keywords": [
+        "averia",
+        "avería",
+        "fallo",
+        "no funciona",
+        "no enciende",
+        "diagnostico",
+        "diagnóstico"
+      ],
+      "clientReply": "Si algo falla al probarlo, no vayas a ciegas: mira en la ficha del encargo qué avería típica hay que comprobar y sigue un orden lógico de medidas."
+    },
+    {
+      "id": "kb_21_presupuesto_materiales",
+      "keywords": [
+        "presupuesto",
+        "material",
+        "materiales",
+        "precio",
+        "coste",
+        "credito",
+        "crédito",
+        "desplazamiento"
+      ],
+      "clientReply": "Mira bien el presupuesto que tengo aprobado para esta obra y pide en almacén solo el material necesario para no pasarte de costes."
+    }
+  ]
+}
